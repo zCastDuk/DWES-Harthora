@@ -54,4 +54,12 @@ class User extends Authenticatable
             ? 'client'
             : $this->agent->role;
     }
+
+    /*
+     * Comprueba si el usuario es parte de la dirección
+     */
+    public function isManager(): bool
+    {
+        return $this->agent?->role === 'management';
+    }
 }
