@@ -29,6 +29,6 @@ class ZonePolicy
     public function delete(User $user, Zone $zone): bool
     {
         return $user->isManager()
-            && $zone->properties()->existS();
+            && !$zone->properties()->existS();
     }
 }

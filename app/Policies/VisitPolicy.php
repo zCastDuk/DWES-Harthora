@@ -43,7 +43,7 @@ class VisitPolicy
    public function update(User $user, Visit $visit): bool
    {
        return in_array($visit->status, ['pending', 'confirmed'])
-           && ($user->client?->id === $visit->client_id
+           && ($user->client?->id === $visit->agent_id
                || $user->agent?->id === $visit->agent_id);
    }
 

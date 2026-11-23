@@ -22,7 +22,7 @@ class FeaturePolicy
         return $user->isManager();
     }
 
-    public function deletey(User $user,  Feature $feature) : bool
+    public function delete(User $user,  Feature $feature) : bool
     {
         return $user->isManager() && !$feature->properties()->exists();
     }
