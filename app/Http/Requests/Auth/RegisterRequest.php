@@ -4,6 +4,8 @@ namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Password;
+use App\Rules\ValidNif;
+
 
 class RegisterRequest extends FormRequest
 {
@@ -23,7 +25,7 @@ class RegisterRequest extends FormRequest
             'password' => ['required', 'confirmed', Password::defaults()],
 
             // Datos del perfil de cliente (tabla clients)
-            'nif' => ['required', 'string', 'max:20', 'unique:clients,nif'],
+            'nif' => ['required', 'string', 'max:20', 'unique:clients,nif', new ValidNif],
             'tax_address' => ['required', 'string', 'max:255'],
         ];
     }
