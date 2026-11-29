@@ -7,8 +7,14 @@
         <form class="mt-10 space-y-6" method="POST" action= {{route ('login')}}>
             @csrf
             <fieldset class="grid gap-6 md:grid-cols-1">
-                <x-forms.input name="email" label="Correo Electrónico" type="email" required/>
-                <x-forms.input name="password" label="Contraseña" type="password" required/>
+                <div>
+                    <x-forms.label name="email" label="Correo Electrónico"/>
+                    <x-forms.input name="email" type="email" required/>
+                </div>
+                <div>
+                    <x-forms.label name="password" label="Contraseña"/>
+                    <x-forms.input name="password" type="password" required/>
+                </div>
             </fieldset>
 
             <button type="submit" class="w-full rounded-full cursor-pointer bg-cyan-500 px-7 py-3 font-medium text-white shadow-md hover:bg-cyan-600">

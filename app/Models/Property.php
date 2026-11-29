@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
 
 #[Fillable(['owner_id', 'agent_id', 'zone_id',
     'title', 'description', 'type',
@@ -69,4 +70,20 @@ class Property extends Model
     {
         return $this->hasMany(Sale::class);
     }
+
+    /*
+     * SCOPES DE PROPERTY
+    */
+    public function scopeVisibleFor(Builder $query, ?User $user): Builder
+    {
+        if($user?->canSeeExclusives()){
+            return $query;
+        }
+        //Para invitados o clientes no premium
+        return $query->where('published_at', '<=', now());
+    }
+
+
+
+
 }
