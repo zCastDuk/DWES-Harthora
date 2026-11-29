@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Gate;
 class UserController extends Controller
 {
     /*
-     * Controlador para la gestión de usuarios
+     * Muestra todos los usuarios ordenados por apellido
      */
     public function index()
     {
@@ -30,6 +30,11 @@ class UserController extends Controller
     {
         Gate::authorize('view', $user);
         return view('user.show', ['user' => $user]);
+    }
+
+    public function create(User $user)
+    {
+        //Solo management creará usuarios
     }
 
     /*

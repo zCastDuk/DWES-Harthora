@@ -14,8 +14,6 @@ return new class extends Migration
             $table->foreignId('client_id')->constrained()->restrictOnDelete();
             $table->foreignId('agent_id')->constrained()->restrictOnDelete();
             $table->foreignId('validated_by')->nullable()->constrained('agents')->restrictOnDelete();
-            // Precio por el que se vende. Copia del precio de la casa en el momento de la venta,
-            // para que no cambie aunque luego se modifique el precio en properties
             $table->decimal('price', 12, 2);
             $table->enum('payment_method', ['transfer', 'mortgage', 'cash']);
             $table->enum('status', ['pending', 'validated', 'rejected'])->default('pending');

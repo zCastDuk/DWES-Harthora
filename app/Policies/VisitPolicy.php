@@ -58,4 +58,9 @@ class VisitPolicy
         return $this->update($user, $visit);
 
     }
+    public function reject(User $user, Visit $visit): bool
+    {
+        return $user->agent?->id === $visit->agent_id
+            && $visit->status === 'pending';
+    }
 }

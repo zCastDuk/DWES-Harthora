@@ -105,7 +105,7 @@ class Property extends Model
 
     public function scopeFeatured(Builder $query,  int $limit = 4): Builder
     {
-        return $query->withCoun('favoritedBy')
+        return $query->withCount('favoritedBy')
             ->orderBy('favorited_by_count', 'desc')
             ->latest('published_at')
             ->take($limit);

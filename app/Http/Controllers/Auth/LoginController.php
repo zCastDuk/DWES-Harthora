@@ -26,16 +26,7 @@ class LoginController extends Controller
         }
 
         $request->session()->regenerate();
-
-        $route = match ($request->user()->roles()) {
-            'client' => 'properties',
-            'commercial' => 'commercial.dashboard',
-            'financial' => 'financial.dashboard',
-            'management' => 'management.dashboard',
-            default      => 'home',
-        };
-
-        return redirect()->route($route);
+        return redirect()->route('profile');
     }
 
     public function logout(Request $request): RedirectResponse

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Query\Builder;
+use Illuminate\Database\Eloquent\Builder;
 
 #[Fillable(['client_id', 'property_id', 'agent_id', 'date', 'time_slot', 'status'])]
 
@@ -57,10 +57,11 @@ class Visit extends Model
 
     public function scopeExpired(Builder $query): Builder
     {
-        return $query->where(function ($query) {
-            $query->where('date', '<', today())
-            ->orWhere('date', today())->where('time_slot', '<=', now()->subHour()->format('H:i:s'));
-        });
+        return $query->whereIn('status', ['pending', 'confirmed'])
+            ->where(function ($query) {
+                $query->whereDate('date', '<', today())
+                    ->orWhereDate('date', today())->where('time_slot', '<=', now()->subHour()->format('H:i:s'));
+            });
     }
 
     public function scopePending(Builder $query): Builder
@@ -71,7 +72,7 @@ class Visit extends Model
     public function scopeUpcoming(Builder $query): Builder
     {
         return $query->where(function ($query) {
-            $query->where('status', ['confirmed', 'pending'])
+            $query->whereIn('status', ['confirmed', 'pending'])
                   ->whereDate('date', '>=', today());
             })->orderby('date')
             ->orderby('time_slot');
@@ -80,10 +81,9 @@ class Visit extends Model
     public function scopePast(Builder $query): Builder
     {
         return $query->where(function ($query) {
-            $query->whereDate('date', '<', today())
-                ->orderBy('date')
-                ->orderby('time_slot');
-        });
+            $query->whereDate('date', '<', today());
+        })->orderBy('date', 'desc')
+            ->orderby('time_slot', 'desc');
     }
 
 }

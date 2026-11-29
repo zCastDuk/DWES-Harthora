@@ -104,7 +104,7 @@ class VisitController extends Controller
      */
     public function reject(Visit $visit): RedirectResponse
     {
-        Gate::authorize('cancel', $visit);
+        Gate::authorize('reject', $visit);
 
         $visit->delete();
 

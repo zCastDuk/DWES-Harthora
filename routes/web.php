@@ -7,6 +7,7 @@ use App\Http\Controllers\CommercialController;
 use App\Http\Controllers\FavoritesController;
 use App\Http\Controllers\FinancialController;
 use App\Http\Controllers\ManagementController;
+use App\Http\Controllers\SaleController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\CatalogController;
 use App\Http\Controllers\Public\ContactController;
@@ -58,9 +59,10 @@ Route::middleware('auth')->group(function () {
         Route::delete('/favorites/{property}', [FavoritesController::class, 'destroy'])->name('favorites.destroy');
 
         Route::get('/visits', [VisitController::class, 'index'])->name('visits');
-        Route::post('/properties/{property}visits', [VisitController::class, 'store'])->name('visits.store');
+        Route::post('/properties/{property}/visits', [VisitController::class, 'store'])->name('visits.store');
         Route::delete('/visits/{visit}', [VisitController::class, 'destroy'])->name('visits.destroy');
-    });
+
+        Route::post('/properties/{property}/sales', [SaleController::class, 'store'])->name('sales.store');    });
 
     Route::middleware('role:client,commercial')->group(function () {
         Route::patch('/visits/{visit}', [VisitController::class, 'update'])->name('visits.update');
