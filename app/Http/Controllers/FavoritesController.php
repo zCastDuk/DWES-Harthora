@@ -12,7 +12,7 @@ class FavoritesController extends Controller
 {
     public function index(Request $request): view
     {
-        $favorites = $request->user()->client->favorites()->with('zone')->get();
+        $favorites = $request->user()->client->favorites()->with('zone')->get()->paginate(12);
 
         return view('client.favorites',  ['favorites' => $favorites]);
     }

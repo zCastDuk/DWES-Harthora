@@ -1,11 +1,13 @@
 <x-layouts.app title="{{$property->id}} - Harthora">
     {{-- Foto de la casa--}}
-
+    <h1>Foto de la casa</h1>
 
     {{-- Titulo y precop--}}
 
+    <h2>titulo e información</h2>
 
     {{-- Otras caracteristicas relevantes --}}
+    <p>titulo e información</p>
 
 
     {{--Forrmulario para contactar una visita--}}
@@ -20,6 +22,6 @@
             <x-forms.select name="time_slot" :options="\App\Models\Visit::TIME_SLOTS" required />
         </fieldset>
 
-        <button type="submit">Concertar cita</button>
+        <button type="submit">Pedir visita </button>
     </form>
 </x-layouts.app>

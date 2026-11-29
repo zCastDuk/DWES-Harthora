@@ -4,12 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreVisitRequest;
 use App\Models\Visit;
-use Illuminate\Auth\Access\Gate;
-use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use App\Models\Property;
 
 class VisitController extends Controller
 {
@@ -40,11 +39,11 @@ class VisitController extends Controller
     /*
      * Crea la visita como 'pending'
      */
-    public function store(Request $request, Property $property): RedirectResponse
+    public function store(StoreVisitRequest $request, Property $property): RedirectResponse
     {
         Gate::authorize('create', [Visit::class, $property]);
 
-        $data = $request->validate();
+        $data = $request->validated();
 
         Visit::create([
             'date' => $data['date'],
@@ -65,11 +64,11 @@ class VisitController extends Controller
     {
         Gate::authorize('update', $visit);
 
-        $visit = $request->validated();
+        $data = $request->validated();
 
-        $visit->update([
-            'date' => $visit['date'],
-            'time_slot' => $visit['time_slot'],
+        Visit::update([
+            'date' => $data['date'],
+            'time_slot' => $data['time_slot'],
             'status' => $request->user()->type === 'client' ? 'pending' : 'confirmed',
         ]);
         return back()->with('status', 'Visita actualizada correctamente.');
@@ -80,8 +79,6 @@ class VisitController extends Controller
      */
     public function destroy(Visit $visit) : RedirectResponse
     {
-        Gate::authorize('cancel', $visit);
-
         Gate::authorize('cancel', $visit);
 
         $visit->delete();
@@ -107,7 +104,7 @@ class VisitController extends Controller
      */
     public function reject(Visit $visit): RedirectResponse
     {
-        Gate::authorize('reject', $visit);
+        Gate::authorize('cancel', $visit);
 
         $visit->delete();
 

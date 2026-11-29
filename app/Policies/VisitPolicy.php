@@ -32,7 +32,7 @@ class VisitPolicy
            return $user->client->id === $visit->client_id;
        }
        if($user->roles() === 'commercial') {
-           return $user->client->id === $visit->client_id;
+           return $user->agent->id === $visit->agent_id;
        }
        if($user->roles() === 'management') {
             return true;
@@ -43,7 +43,7 @@ class VisitPolicy
    public function update(User $user, Visit $visit): bool
    {
        return in_array($visit->status, ['pending', 'confirmed'])
-           && ($user->client?->id === $visit->agent_id
+           && ($user->client?->id === $visit->client_id
                || $user->agent?->id === $visit->agent_id);
    }
 

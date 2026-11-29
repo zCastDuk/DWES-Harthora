@@ -10,6 +10,7 @@ use App\Http\Controllers\ManagementController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Public\CatalogController;
 use App\Http\Controllers\Public\ContactController;
+use App\Http\Controllers\VisitController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -55,9 +56,15 @@ Route::middleware('auth')->group(function () {
         Route::get('/favorites', [FavoritesController::class, 'index'])->name('favorites');
         Route::post('/favorites/{property}', [FavoritesController::class, 'store'])->name('favorites.store');
         Route::delete('/favorites/{property}', [FavoritesController::class, 'destroy'])->name('favorites.destroy');
+
+        Route::get('/visits', [VisitController::class, 'index'])->name('visits');
+        Route::post('/properties/{property}visits', [VisitController::class, 'store'])->name('visits.store');
+        Route::delete('/visits/{visit}', [VisitController::class, 'destroy'])->name('visits.destroy');
     });
 
-
+    Route::middleware('role:client,commercial')->group(function () {
+        Route::patch('/visits/{visit}', [VisitController::class, 'update'])->name('visits.update');
+    });
 });
 
 
