@@ -1,30 +1,63 @@
-<nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-    <a href="{{ route('home') }}" class="text-2xl font-semibold tracking-wide text-cyan-700">
-        Harthora
-    </a>
+@php
+    // 'route' es el nombre de la ruta; 'match' es lo que marca el enlace como activo
+    $links = [
+        ['label' => 'Home',     'route' => 'home',          'match' => 'home'],
+        ['label' => 'Contacto', 'route' => 'contact',       'match' => 'contact'],
+        ['label' => 'Catálogo', 'route' => 'properties', 'match' => 'properties.*'],
+        //['label' => 'Premium',  'route' => 'premium',       'match' => 'premium'],
+    ];
+@endphp
 
-    <ul class="hidden gap-8 text-sm font-medium text-slate-600 md:flex">
-        <li><a href={{route('properties')}} class="hover:text-cyan-600">Catálogo</a></li>
-        <li><a href={{route('about')}} class="hover:text-cyan-600">La agencia</a></li>
-        <li><a href={{route('contact')}} class="hover:text-cyan-600">Contacto</a></li>
-    </ul>
+<header class="sticky top-0 z-50 bg-white">
+    <div class="container mx-auto grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-4 md:px-6 lg:px-20">
 
-    @guest
-    <div class="flex items-center gap-3 text-sm font-medium">
-        <a href="{{route('login')}}" class="px-3 py-2 text-cyan-700 hover:text-cyan-500">Iniciar sesión</a>
-        <a href="{{route('register')}}" class="rounded-full bg-cyan-500 px-5 py-2 text-white shadow-sm hover:bg-cyan-600">
-            Registrarse
-        </a>
-    </div>
-    @endguest
-
-    @auth
-        <div class="flex items-center gap-3 text-sm font-medium">
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button type="submit" class="cursor-pointer px-3 py-2 text-cyan-700 hover:text-cyan-500">Salir</button>
-            </form>
-            <a href="{{route('profile')}}" class="px-3 py-2 text-cyan-700 hover:text-cyan-500">Mi perfil</a>
+        <div class="justify-self-start text-sm md:text-base">
+            @guest
+                <a href="{{ route('login') }}" class="text-[#4A443D] hover:text-[#A8834F]">Iniciar sesión</a>
+            @endguest
+            @auth
+                <a href="{{ route('dashboard') }}" class="text-[#4A443D] hover:text-[#A8834F]">Panel</a>
+            @endauth
         </div>
-    @endauth
-</nav>
+
+        <div class="flex flex-col items-center">
+            <a href="{{ route('home') }}">
+                <img src="{{ asset('images/brand/logoPeq-plano.svg') }}" alt="Harthora" class="h-6 md:h-10 w-auto">
+            </a>
+
+            <nav aria-label="Navegación principal" class="mt-3">
+                <ul class="flex items-center gap-6 md:gap-10">
+                    @foreach ($links as $link)
+                        @php $active = request()->routeIs($link['match']); @endphp
+                        <li>
+                            <a href="{{ route($link['route']) }}"
+                               @if ($active) aria-current="page" @endif
+                               class="relative py-2 text-sm transition-colors
+                                      {{ $active
+                                          ? 'font-semibold text-[#2B2620] after:absolute after:inset-x-0 after:-bottom-1.5 after:h-0.5 after:rounded-full after:bg-[#A8834F]'
+                                          : 'text-[#4A443D] hover:text-[#A8834F]' }}">
+                                {{ $link['label'] }}
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+            </nav>
+        </div>
+
+        <div class="justify-self-end text-sm md:text-base">
+            @guest
+                <a href="{{ route('register') }}"
+                   class="inline-flex items-center gap-2 rounded-full bg-[#A8834F] px-3 py-2 font-semibold text-white md:px-6 md:py-3">
+                    Registrarse <span class="hidden md:inline">→</span>
+                </a>
+            @endguest
+            @auth
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="text-[#4A443D] hover:text-[#A8834F]">Cerrar sesión</button>
+                </form>
+            @endauth
+        </div>
+
+    </div>
+</header>

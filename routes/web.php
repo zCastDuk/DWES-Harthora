@@ -2,21 +2,32 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\CommercialController;
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FinancialController;
 use App\Http\Controllers\ManagementController;
+use App\Http\Controllers\Public\CatalogController;
+use App\Http\Controllers\Public\ContactController;
 use Illuminate\Support\Facades\Route;
 
-// Rutas públcas. Todos pueden verlas
-Route::view('/', 'welcome')->name('home');
+/*
+ * PARTE PÚBLICA DEL SERVICIO
+ */
+
+/* Rutas a Home, Contact, About Us y Catalogo */
+
+Route::view('/', 'home')->name('home');
 Route::view('/about', 'about')->name('about');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
-Route::get('/properties', [CatalogController::class, 'index'])->name('properties');
-Route::get('/properties/{property}', [CatalogController::class, 'show'])->name('properties.show');
+
+Route::get('/catalog', [CatalogController::class, 'index'])->name('properties');
+Route::get('/catalog/{property}', [CatalogController::class, 'show'])->name('properties.show');
+
+/*
+ * PARTE PRIVADA DEL SERVICIO
+ */
+
 
 // Rutas privadas
 Route::middleware('guest')->group(function () {
