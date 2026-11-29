@@ -8,7 +8,7 @@ class UserPolicy
 {
    public function viewAny(User $user) : bool
    {
-        return $user->type === 'agent' ;
+        return $user->isManager();
    }
 
     public function view(User $user, User $model) : bool
@@ -36,7 +36,7 @@ class UserPolicy
     }
 
     //Los agentes no se pueden borrar a si mismos, lo hace la dirección con su despido
-    public function deleteReques(User $user, User $model) : bool
+    public function deleteRequest(User $user, User $model) : bool
     {
         return $user->id === $model->id && $user->type === 'client';
     }

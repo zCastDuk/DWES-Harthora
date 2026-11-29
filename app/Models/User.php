@@ -62,4 +62,14 @@ class User extends Authenticatable
     {
         return $this->agent?->role === 'management';
     }
+
+    /*
+  * Funcion que determina quien puede ver las casas exclusivas
+ */
+    // app/Models/User.php
+    public function canSeeExclusives(): bool
+    {
+        return $this->type === 'agent' || $this->client?->is_premium;
+    }
+
 }

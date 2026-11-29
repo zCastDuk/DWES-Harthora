@@ -1,7 +1,7 @@
 <x-layouts.app>
     <!-- Hero con el nombre -->
     <x-ui.hero-profile :name="$user->name . ' ' . $user->last_name"
-                       :subtitle="$user->type() === 'client'? 'Client' : 'Equipo Harthora'">
+                       :subtitle="$user->type === 'client'? 'Client' : 'Equipo Harthora'">
         <x-forms.button :href="route('profile.edit')" class='mt-6'> Editar Perfil </x-forms.button>
     </x-ui.hero-profile>
 

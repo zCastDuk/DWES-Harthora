@@ -1,5 +1,3 @@
-{{-- Página independiente: no usa el layout para que se muestre
-     aunque el error venga del propio layout (nav, footer...). --}}
 <!DOCTYPE html>
 <html lang="es">
 <head>
