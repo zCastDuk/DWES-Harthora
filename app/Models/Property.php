@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 
 #[Fillable(['owner_id', 'agent_id', 'zone_id',
     'title', 'description', 'type',
@@ -74,6 +75,7 @@ class Property extends Model
     /*
      * SCOPES DE PROPERTY
     */
+
     public function scopeVisibleFor(Builder $query, ?User $user): Builder
     {
         if($user?->canSeeExclusives()){
@@ -83,7 +85,34 @@ class Property extends Model
         return $query->where('published_at', '<=', now());
     }
 
+    public function scopeInZone(builder $query, Zone $zone): Builder
+    {
+        return $query->where( 'zone_id', $zone->id);
+    }
 
+    public function scopePricebetween(Builder $query, $min, $max): Builder
+    {
+        return $query->whereBetween('price', [$min, $max]);
+    }
 
+    public function scopeWithFeatures(Builder $query, array $featureIds): Builder
+    {
+        return $query->whereHas('features',
+                                        fn (Builder $query) => $query->whereIn('feature_id', $featureIds),
+                                '>=',
+                                        count($featureIds));
+    }
 
+    public function scopeFeatured(Builder $query,  int $limit = 4): Builder
+    {
+        return $query->withCoun('favoritedBy')
+            ->orderBy('favorited_by_count', 'desc')
+            ->latest('published_at')
+            ->take($limit);
+    }
+
+    public function scopeLatestPublished(Builder $query,  int $limit = 10): Builder
+    {
+        return $query->latest('published_at')->take($limit);
+    }
 }
